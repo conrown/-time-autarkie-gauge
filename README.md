@@ -9,15 +9,16 @@ Replace the Zeitautarkie statistic card with:
     - type: custom:time-autarkie-gauge
       entity: sensor.sh15t_sungrow_zeitautarkie_basis
       name: Zeitautarkie
-      icon: mdi:clock-check-outline
+      collection_key: energy_pv_auswertung
       min: 0
       max: 100
-      stat_type: mean
-      collection_key: energy_pv_auswertung
-      green: 80
+      green: 75
       yellow: 50
+      info: Zeigt den mittleren Zeitautarkie-Wert für den oben ausgewählten Zeitraum.
 
-The card uses HA's native hui-statistic-card internally as the statistic and date-selection adapter. The native card subscribes to the same energy collection, so its statistic follows the selected date range. The gauge renders the resulting raw mean.
+The card uses HA's native hui-statistic-card internally as the statistic and date-selection adapter. Its raw mean value is rendered by HA's semicircular ha-gauge component. The gauge updates in place to avoid visual reloads on ordinary state updates.
+
+The info option controls the explanatory text shown by the information icon.
 
 ## Resource
 
