@@ -124,13 +124,13 @@ class TimeAutarkieGauge extends HTMLElement {
       ".content{box-sizing:border-box;width:100%;height:100%;flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column}",
       "ha-gauge{display:block;width:100%;max-width:100%;direction:ltr}",
       "ha-gauge[hidden]{display:none!important}",
-      ".name{margin-top:8px;width:100%;text-align:center;line-height:initial;color:var(--secondary-text-color);font-size:var(--ha-font-size-l)}",
+      ".name{margin-top:8px;width:100%;text-align:center;line-height:initial;color:var(--primary-text-color);font-size:var(--ha-font-size-m)}",
       ".message{color:var(--secondary-text-color);text-align:center}",
       ".error{color:var(--error-color)}",
-      ".info-button{position:absolute;z-index:1;top:4px;inset-inline-end:4px;width:40px;height:40px;padding:4px;border:0;border-radius:50%;background:transparent;color:var(--secondary-text-color);display:flex;align-items:center;justify-content:center;cursor:pointer}",
+      ".info-button{position:absolute;z-index:1;top:4px;inset-inline-end:4px;width:32px;height:32px;padding:4px;border:0;border-radius:50%;background:transparent;color:var(--secondary-text-color);display:flex;align-items:center;justify-content:center;cursor:pointer}",
       ".info-button:hover{color:var(--primary-text-color);background:var(--secondary-background-color)}",
       ".info-button:focus-visible{outline:2px solid var(--primary-color);outline-offset:2px}",
-      ".info-button ha-icon{--mdc-icon-size:32px;width:32px;height:32px}",
+      ".info-button ha-icon{--mdc-icon-size:24px;width:24px;height:24px}",
       "</style>",
       "<ha-card>",
       "<button id='info' class='info-button' type='button' aria-label='Information zur Zeitautarkie'><ha-icon icon='mdi:information-outline'></ha-icon></button>",
@@ -155,7 +155,7 @@ class TimeAutarkieGauge extends HTMLElement {
     this._gauge.min = Number(this._config.min);
     this._gauge.max = Number(this._config.max);
     this._gauge.label = "%";
-    this._gauge.formatOptions = { maximumFractionDigits: 1 };
+    this._gauge.formatOptions = { maximumFractionDigits: 0 };
 
     this._refresh();
   }
